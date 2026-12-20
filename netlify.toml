@@ -1,0 +1,25 @@
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Quote form endpoint
+[[redirects]]
+  from = "/api/quote"
+  to = "/.netlify/functions/quote"
+  status = 200
+
+# Send the second domain to the main one
+[[redirects]]
+  from = "https://dbmachinery.ca/*"
+  to = "https://daubbakerymachinery.ca/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.dbmachinery.ca/*"
+  to = "https://daubbakerymachinery.ca/:splat"
+  status = 301
+  force = true
