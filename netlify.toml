@@ -5,11 +5,8 @@
 [functions]
   node_bundler = "esbuild"
 
-# Quote form endpoint
-[[redirects]]
-  from = "/api/quote"
-  to = "/.netlify/functions/quote"
-  status = 200
+# The quote form endpoint (/api/quote) and its rate limit are set in
+# netlify/functions/quote.mjs (export const config).
 
 # Send the second domain to the main one
 [[redirects]]
@@ -23,3 +20,14 @@
   to = "https://daubbakerymachinery.ca/:splat"
   status = 301
   force = true
+
+# Security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"

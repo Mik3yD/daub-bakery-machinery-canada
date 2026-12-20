@@ -9,9 +9,12 @@
 import nodemailer from "nodemailer";
 
 const ALLOWED = /^https:\/\/(www\.)?(daubbakerymachinery|dbmachinery)\.ca$/;
-const EMAIL_RE = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,}$/i;
+// Plain addresses only: no commas, quotes, brackets or comments that mail parsers can misread.
+const EMAIL_RE = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(\.[A-Za-z0-9-]{1,63})*\.[A-Za-z]{2,24}$/;
+// A name we are willing to repeat back in the auto-reply: letters, spaces and . ' - only, no links.
+const SAFE_NAME = /^[\p{L}\p{M}][\p{L}\p{M} .'-]{0,59}$/u;
 const MAX = { name: 120, business: 160, email: 200, province: 60, machine: 120, message: 4000 };
-const recent = new Map(); // simple per-instance rate limit
+const recent = new Map(); // extra per-instance limit; the main limit is in config below
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clean = (v, n) => String(v ?? "").replace(/[\r\n]+/g, n === "message" ? "\n" : " ").trim().slice(0, MAX[n]);
@@ -20,19 +23,19 @@ const json = (status, body) => new Response(JSON.stringify(body), { status, head
 const TEXT = {
   en: {
     subject: "We received your quote request — Daub Bakery Machinery Canada",
-    hello: (n) => `Hi ${n},`,
+    hello: (n) => (n ? `Hi ${n},` : "Hi,"),
     body: "Thank you for contacting Daub Bakery Machinery Canada. We have received your quote request and will reply within one business day with a model recommendation and Canadian pricing.",
     add: "If you have anything to add, simply reply to this email.",
-    copy: "Here is a copy of your request:",
+    copy: "Here is what you asked about:",
     sign: "Daub Bakery Machinery Canada\nLicensed Canadian distributor of Daub\ninfo@daubbakerymachinery.ca · daubbakerymachinery.ca",
     labels: { name: "Name", business: "Bakery or business", email: "Email", province: "Province", machine: "Machine", message: "What you bake" },
   },
   fr: {
     subject: "Nous avons reçu votre demande de soumission — Daub Bakery Machinery Canada",
-    hello: (n) => `Bonjour ${n},`,
+    hello: (n) => (n ? `Bonjour ${n},` : "Bonjour,"),
     body: "Merci d’avoir communiqué avec Daub Bakery Machinery Canada. Nous avons bien reçu votre demande de soumission et vous répondrons d’ici un jour ouvrable avec une recommandation de modèle et un prix canadien.",
     add: "Pour ajouter des précisions, répondez simplement à ce courriel.",
-    copy: "Voici une copie de votre demande :",
+    copy: "Voici ce que vous avez demandé :",
     sign: "Daub Bakery Machinery Canada\nDistributeur canadien autorisé de Daub\ninfo@daubbakerymachinery.ca · daubbakerymachinery.ca",
     labels: { name: "Nom", business: "Boulangerie ou entreprise", email: "Courriel", province: "Province", machine: "Machine", message: "Ce que vous cuisez" },
   },
@@ -64,7 +67,7 @@ export default async (req) => {
   const ip = req.headers.get("x-nf-client-connection-ip") || "x";
   const now = Date.now();
   const hits = (recent.get(ip) || []).filter((t) => now - t < 600000);
-  if (hits.length >= 5) return json(429, { ok: false });
+  if (hits.length >= 3) return json(429, { ok: false });
   recent.set(ip, [...hits, now]);
 
   const user = process.env.ZOHO_SMTP_USER;
@@ -85,21 +88,26 @@ export default async (req) => {
   try {
     // 1. The request, to you. Reply goes straight to the customer.
     await tx.sendMail({
-      from, to, replyTo: `"${f.name.replace(/"/g, "")}" <${f.email}>`,
+      from, to, replyTo: { name: f.name.replace(/[^\p{L}\p{M}\p{N} .'-]/gu, "").slice(0, 60), address: f.email },
       subject: `Quote request: ${f.business || f.name}${lang === "fr" ? " (FR)" : ""}`,
       text: rows.map(([k, v]) => `${k}: ${v || "—"}`).join("\n") + `\nLanguage: ${lang.toUpperCase()}`,
       html: `<p style="font:14px Arial,sans-serif">New quote request from the website (${lang.toUpperCase()}):</p>${table(rows)}`,
     });
 
     // 2. The auto-reply, to the customer, from info@.
+    // It repeats only the province and machine picked from the form's lists, and the
+    // name only when it looks like a name. Free text (business, message) is never echoed
+    // back, so the form can't be used to send someone else a message from info@.
     const t = TEXT[lang];
-    const crow = Object.keys(MAX).map((k) => [t.labels[k], f[k]]);
+    const greet = SAFE_NAME.test(f.name) ? f.name : "";
+    const plain = (v) => (/^[\p{L}\p{M}\p{N} ()\/+&'.,:—–-]{1,60}$/u.test(v) && !/https?:|www|[a-z0-9-]\.[a-z]{2,}/i.test(v) ? v : "");
+    const crow = ["province", "machine"].map((k) => [t.labels[k], plain(f[k])]);
     await tx.sendMail({
       from, to: f.email, replyTo: to,
       subject: t.subject,
-      text: `${t.hello(f.name)}\n\n${t.body}\n\n${t.add}\n\n${t.copy}\n${crow.map(([k, v]) => `${k}: ${v || "—"}`).join("\n")}\n\n${t.sign}`,
+      text: `${t.hello(greet)}\n\n${t.body}\n\n${t.add}\n\n${t.copy}\n${crow.map(([k, v]) => `${k}: ${v || "—"}`).join("\n")}\n\n${t.sign}`,
       html: `<div style="font:15px/1.5 Arial,sans-serif;color:#15171C;max-width:600px">
-<p>${esc(t.hello(f.name))}</p><p>${esc(t.body)}</p><p>${esc(t.add)}</p>
+<p>${esc(t.hello(greet))}</p><p>${esc(t.body)}</p><p>${esc(t.add)}</p>
 <p style="margin-top:24px">${esc(t.copy)}</p>${table(crow)}
 <p style="margin-top:24px;white-space:pre-line;color:#555">${esc(t.sign)}</p></div>`,
       headers: { "Auto-Submitted": "auto-replied" },
@@ -109,4 +117,10 @@ export default async (req) => {
     return json(502, { ok: false });
   }
   return json(200, { ok: true });
+};
+
+// Netlify rate limit: at most 3 requests a minute from one IP address.
+export const config = {
+  path: "/api/quote",
+  rateLimit: { windowLimit: 3, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };
