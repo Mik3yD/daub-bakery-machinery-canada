@@ -14,24 +14,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F5F3EF}
-a{color:#15171C}a:hover{color:#B8202E}
+body{margin:0;background:#F4F6F8}
+a{color:#1F2B38}a:hover{color:#007CD4}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.card{background:#FFFFFF;border:1px solid #DDD8CF;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.card h3{font-family:Archivo,sans-serif;font-size:22px;margin:0;color:#15171C}
+.card{background:#FFFFFF;border:1px solid #D5DCE3;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card h3{font-family:Archivo,sans-serif;font-size:22px;margin:0;color:#1F2B38}
 .card p{margin:0;font-size:15px;line-height:1.5;color:#4A4E55}
-.specs{list-style:none;margin:0;padding:0;border-top:1px solid #E7E3DC;font-size:14px;color:#15171C}
-.specs li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #EFECE6}
+.specs{list-style:none;margin:0;padding:0;border-top:1px solid #E1E6EB;font-size:14px;color:#1F2B38}
+.specs li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #EBEFF3}
 .specs li span:first-child{color:#5A5E65;white-space:nowrap}
 .specs li span:last-child{text-align:right}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
 .cat{display:flex;flex-direction:column;gap:20px;padding-top:56px}
-.cat h2{font-family:Archivo,sans-serif;font-size:30px;margin:0;color:#15171C}
-.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#15171C}
-.field input,.field select,.field textarea{font:inherit;font-weight:400;font-size:16px;padding:12px;border:1px solid #C9C3B8;border-radius:4px;background:#FFFFFF;color:#15171C}
+.cat h2{font-family:Archivo,sans-serif;font-size:30px;margin:0;color:#1F2B38}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#1F2B38}
+.field input,.field select,.field textarea{font:inherit;font-weight:400;font-size:16px;padding:12px;border:1px solid #C3CBD4;border-radius:4px;background:#FFFFFF;color:#1F2B38}
 .spot{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:820px){.spot{grid-template-columns:minmax(0,1fr)}.tile.hero{grid-row:auto}}
-.tile{background:#FFFFFF;border:1px solid #DDD8CF;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.tile{background:#FFFFFF;border:1px solid #D5DCE3;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .tile img{width:100%;height:170px;object-fit:cover}
 .tile div{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .tile b{font-family:Archivo,sans-serif;font-size:17px}
@@ -46,53 +46,53 @@ a{color:#15171C}a:hover{color:#B8202E}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-#gal{position:fixed;inset:0;z-index:50;background:rgba(15,16,19,.8);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;font-family:Inter,system-ui,sans-serif;color:#15171C}
+#gal{position:fixed;inset:0;z-index:50;background:rgba(23,33,44,.8);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;font-family:Inter,system-ui,sans-serif;color:#1F2B38}
 #gal[hidden]{display:none}
-#gal .box{width:100%;max-width:1040px;background:#F5F3EF;border-radius:10px;padding:24px;display:flex;flex-wrap:wrap;gap:24px;margin:auto}
+#gal .box{width:100%;max-width:1040px;background:#F4F6F8;border-radius:10px;padding:24px;display:flex;flex-wrap:wrap;gap:24px;margin:auto}
 #gal .l{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px}
 #gal .r{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:12px}
-#gal .view{position:relative;background:#fff;border:1px solid #DDD8CF;border-radius:8px;height:min(460px,55vh);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#gal .view{position:relative;background:#fff;border:1px solid #D5DCE3;border-radius:8px;height:min(460px,55vh);display:flex;align-items:center;justify-content:center;overflow:hidden}
 #gal .view img{max-width:100%;max-height:100%;object-fit:contain}
 #gal h3{font-family:Archivo,sans-serif;font-size:26px;margin:0}
 #gal .cap{font-size:16px;line-height:1.55}
 #gal .count{font-size:14px;color:#5A5E65}
-#gal .quote{margin-top:auto;align-self:flex-start;background:#B8202E;color:#fff;padding:14px 20px;border-radius:4px;font-weight:600;text-decoration:none}
-#gal button:focus-visible,[data-gal]:focus-visible{outline:3px solid #B8202E;outline-offset:2px}
+#gal .quote{margin-top:auto;align-self:flex-start;background:#007CD4;color:#fff;padding:14px 20px;border-radius:4px;font-weight:600;text-decoration:none}
+#gal button:focus-visible,[data-gal]:focus-visible{outline:3px solid #007CD4;outline-offset:2px}
 
-.pdf{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#15171C;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}.pdf:hover{color:#B8202E}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.artsec{background:#FFFFFF;border-bottom:1px solid #DDD8CF;padding:72px 0;font-family:Inter,system-ui,sans-serif;color:#15171C}
-.artsec .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#B8202E;font-weight:600}
+.pdf{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#1F2B38;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}.pdf:hover{color:#007CD4}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.artsec{background:#FFFFFF;border-bottom:1px solid #D5DCE3;padding:72px 0;font-family:Inter,system-ui,sans-serif;color:#1F2B38}
+.artsec .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#007CD4;font-weight:600}
 .artsec h2{font-family:Archivo,sans-serif;font-size:44px;line-height:1.1;margin:12px 0}
 .artsec .lede{font-size:18px;line-height:1.55;color:#4A4E55;max-width:680px;margin:0 0 32px}
 .artgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.art{border:1px solid #DDD8CF;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:#F5F3EF}
-.art-img{padding:0;border:0;background:#fff;cursor:zoom-in;border-bottom:1px solid #EFECE6}.art-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;padding:14px}
+.art{border:1px solid #D5DCE3;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:#F4F6F8}
+.art-img{padding:0;border:0;background:#fff;cursor:zoom-in;border-bottom:1px solid #EBEFF3}.art-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;padding:14px}
 .art>div{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}.art h3{font-family:Archivo,sans-serif;font-size:20px;margin:0}.art p{margin:0;font-size:15px;line-height:1.55;color:#4A4E55;flex:1}
-.art-link,.art-inline{align-self:flex-start;background:none;border:0;padding:0;min-height:44px;font:600 15px Inter,sans-serif;color:#B8202E;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.art-inline{min-height:0;font-size:inherit}
+.art-link,.art-inline{align-self:flex-start;background:none;border:0;padding:0;min-height:44px;font:600 15px Inter,sans-serif;color:#007CD4;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.art-inline{min-height:0;font-size:inherit}
 .artnote{margin:24px 0 0;font-size:16px;color:#4A4E55}
-.tag-art{align-self:flex-start;background:#F6E3E5;color:#8E1823;font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:999px}
+.tag-art{align-self:flex-start;background:#E3F0FA;color:#005FA3;font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:999px}
 </style>
 <style>.crumb{font-size:14px;color:#5A5E65;padding:20px 0 0}.crumb a{color:#5A5E65}
 .mhero{display:flex;flex-wrap:wrap;gap:40px;padding:28px 0 56px;align-items:flex-start}
-.mphoto{flex:1 1 420px;min-width:0;background:#fff;border:1px solid #DDD8CF;border-radius:8px;padding:20px}
+.mphoto{flex:1 1 420px;min-width:0;background:#fff;border:1px solid #D5DCE3;border-radius:8px;padding:20px}
 .mphoto .wrapimg{position:relative;max-width:440px;margin:0 auto}.mphoto img{display:block;width:100%;height:auto}
-.mpin{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:#15171C;color:#fff;font:700 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}.mpin:hover,.mpin:focus-visible{background:#B8202E;color:#fff}
+.mpin{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:#1F2B38;color:#fff;font:700 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}.mpin:hover,.mpin:focus-visible{background:#007CD4;color:#fff}
 .minfo{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .minfo h1{font-family:Archivo,sans-serif;font-size:44px;line-height:1.08;margin:0}.minfo .lead{font-size:18px;line-height:1.6;color:#4A4E55;margin:0}
-.cta{align-self:flex-start;background:#B8202E;color:#fff;padding:15px 22px;border-radius:4px;font-weight:600;text-decoration:none}
+.cta{align-self:flex-start;background:#007CD4;color:#fff;padding:15px 22px;border-radius:4px;font-weight:600;text-decoration:none}
 .close h2,.rel h2{font-family:Archivo,sans-serif;font-size:30px;margin:0 0 20px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding-bottom:56px}
-.cgrid figure{margin:0;background:#fff;border:1px solid #DDD8CF;border-radius:8px;overflow:hidden;scroll-margin-top:24px}.cgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cgrid figure{margin:0;background:#fff;border:1px solid #D5DCE3;border-radius:8px;overflow:hidden;scroll-margin-top:24px}.cgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .cgrid figcaption{padding:14px 16px;font-size:15px;line-height:1.5}.cgrid figcaption b{font-family:Archivo,sans-serif;margin-right:6px}
-.cgrid figure:target{outline:3px solid #B8202E}
+.cgrid figure:target{outline:3px solid #007CD4}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;padding-bottom:72px}
-.rgrid a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #DDD8CF;border-radius:8px;padding:14px;color:#15171C;text-decoration:none;font-weight:600}.rgrid a:hover{border-color:#B8202E}.rgrid img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.rgrid a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #D5DCE3;border-radius:8px;padding:14px;color:#1F2B38;text-decoration:none;font-weight:600}.rgrid a:hover{border-color:#007CD4}.rgrid img{width:100%;aspect-ratio:4/3;object-fit:contain}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Product", "name": "Daub Robotrad-p+", "brand": {"@type": "Brand", "name": "Daub"}, "manufacturer": {"@type": "Organization", "name": "Daub Bakery Machinery", "url": "https://daub.nl/"}, "description": "Hydraulic moulding press for long pre-proofed artisan dough. Grids divide without pressure; doubles as a dough and butter press.", "category": "Moulding & pressing dough", "image": ["https://daubbakerymachinery.ca/img/robotrad-p.jpg", "https://daubbakerymachinery.ca/img/gal-robotrad-p-1.jpg", "https://daubbakerymachinery.ca/img/gal-robotrad-p-2.jpg", "https://daubbakerymachinery.ca/img/gal-robotrad-p-3.jpg", "https://daubbakerymachinery.ca/img/gal-robotrad-p-4.jpg", "https://daubbakerymachinery.ca/img/gal-robotrad-p-5.jpg"], "url": "https://daubbakerymachinery.ca/robotrad-p-moulding-press", "additionalProperty": [{"@type": "PropertyValue", "name": "Bowl", "value": "Up to 20 kg"}, {"@type": "PropertyValue", "name": "Power", "value": "1.6 kW, 3-phase"}, {"@type": "PropertyValue", "name": "Size (W×D×H)", "value": "82×66×108 cm"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://daubbakerymachinery.ca/"}, {"@type": "ListItem", "position": 2, "name": "Moulding & pressing dough", "item": "https://daubbakerymachinery.ca/#moulding"}, {"@type": "ListItem", "position": 3, "name": "Robotrad-p+", "item": "https://daubbakerymachinery.ca/robotrad-p-moulding-press"}]}]</script>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #15171C; background: #F5F3EF; min-height: 100vh">
-<header style="background: #15171C; color: #FFFFFF">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1F2B38; background: #F4F6F8; min-height: 100vh">
+<header style="background: #1F2B38; color: #FFFFFF">
 <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.02em">Daub Bakery Machinery Canada</span>
@@ -103,7 +103,7 @@ body{overflow-x:clip}
 <a href="index.html#machines" style="color: #FFFFFF; text-decoration: none">Machines</a>
 <a href="index.html#why-us" style="color: #FFFFFF; text-decoration: none">Why buy here</a>
 <a class="lang" href="fr/robotrad-p-moulding-press.html" lang="fr" hreflang="fr-CA" style="color: #FFFFFF; text-decoration: none; border: 1px solid #5A5E65; border-radius: 4px; padding: 8px 10px">Français</a>
-<a href="index.html#quote" style="color: #FFFFFF; background: #B8202E; padding: 12px 18px; border-radius: 4px; font-weight: 600; text-decoration: none">Request a quote</a>
+<a href="index.html#quote" style="color: #FFFFFF; background: #007CD4; padding: 12px 18px; border-radius: 4px; font-weight: 600; text-decoration: none">Request a quote</a>
 </nav>
 </div>
 </header>
@@ -112,7 +112,7 @@ body{overflow-x:clip}
 <section class="mhero">
 <div class="mphoto"><div class="wrapimg"><img src="img/robotrad-p.jpg" alt="Daub Robotrad-p+"></div></div>
 <div class="minfo">
-<span style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#B8202E;font-weight:600">Moulding &amp; pressing dough</span>
+<span style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#007CD4;font-weight:600">Moulding &amp; pressing dough</span>
 <h1>Daub Robotrad-p+</h1><span class="tag-art">Artisan &amp; high-hydration</span>
 <p class="lead">Hydraulic moulding press for long pre-proofed artisan dough. Grids divide without pressure; doubles as a dough and butter press.</p>
 <ul class="specs"><li><span>Bowl</span><span>Up to 20 kg</span></li><li><span>Power</span><span>1.6 kW, 3-phase</span></li><li><span>Size (W×D×H)</span><span>82×66×108 cm</span></li></ul>
@@ -123,7 +123,7 @@ body{overflow-x:clip}
 <section class="close" aria-labelledby="up-close"><h2 id="up-close">The Robotrad-p+ up close</h2><div class="cgrid"><figure id="view-1"><img src="img/gal-robotrad-p-1.jpg" alt="Daub Robotrad-p+: Shown with the optional trolley rack for dough bins." loading="lazy"><figcaption><b>1.</b>Shown with the optional trolley rack for dough bins.</figcaption></figure><figure id="view-2"><img src="img/gal-robotrad-p-2.jpg" alt="Daub Robotrad-p+: Side grid holder sits on the left or right." loading="lazy"><figcaption><b>2.</b>Side grid holder sits on the left or right.</figcaption></figure><figure id="view-3"><img src="img/gal-robotrad-p-3.jpg" alt="Daub Robotrad-p+: Food-grade synthetic press plate; also works as a dough and butter press." loading="lazy"><figcaption><b>3.</b>Food-grade synthetic press plate; also works as a dough and butter press.</figcaption></figure><figure id="view-4"><img src="img/gal-robotrad-p-4.jpg" alt="Daub Robotrad-p+: Lightweight grids lock in with one movement." loading="lazy"><figcaption><b>4.</b>Lightweight grids lock in with one movement.</figcaption></figure><figure id="view-5"><img src="img/gal-robotrad-p-5.jpg" alt="Daub Robotrad-p+: Interchangeable Teflon-coated grids in many shapes." loading="lazy"><figcaption><b>5.</b>Interchangeable Teflon-coated grids in many shapes.</figcaption></figure></div></section>
 <section class="rel" aria-labelledby="related"><h2 id="related">More moulding &amp; pressing dough machines</h2><div class="rgrid"><a href="roboform-baguette-moulder.html"><img src="img/roboform.jpg" alt="Daub Roboform baguette moulder" loading="lazy">Roboform baguette moulder</a><a href="robotrad-t-dough-moulder.html"><img src="img/robotrad-t.jpg" alt="Daub Robotrad-t" loading="lazy">Robotrad-t</a><a href="robotrad-s-moulding-divider.html"><img src="img/robotrad-s.jpg" alt="Daub Robotrad-s" loading="lazy">Robotrad-s</a><a href="robotrad-s-form-baguette-divider.html"><img src="img/robotrad-s-form.jpg" alt="Daub Robotrad-s Form" loading="lazy">Robotrad-s Form</a></div></section>
 </main>
-<footer style="background: #0E0F12; color: #A9AEB6; font-size: 13px">
+<footer style="background: #17212C; color: #A9AEB6; font-size: 13px">
 <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; line-height: 1.6">
 <span>© 2026 Daub Bakery Machinery Canada. Licensed Canadian distributor of Daub Bakery Machinery, Oosterhout, the Netherlands.</span>
 <span>Daub and its machine names belong to Daub Bakery Machinery. Specifications are from daub.nl and may change.</span>

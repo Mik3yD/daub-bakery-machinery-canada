@@ -43,7 +43,7 @@ const TEXT = {
 
 const table = (rows) =>
   `<table cellpadding="8" cellspacing="0" style="border-collapse:collapse;font:14px Arial,sans-serif">${rows
-    .map(([k, v]) => `<tr><td style="border:1px solid #ddd;background:#f5f3ef;font-weight:bold;vertical-align:top">${esc(k)}</td><td style="border:1px solid #ddd;white-space:pre-wrap">${esc(v || "—")}</td></tr>`)
+    .map(([k, v]) => `<tr><td style="border:1px solid #ddd;background:#F4F6F8;font-weight:bold;vertical-align:top">${esc(k)}</td><td style="border:1px solid #ddd;white-space:pre-wrap">${esc(v || "—")}</td></tr>`)
     .join("")}</table>`;
 
 export default async (req) => {
@@ -106,7 +106,7 @@ export default async (req) => {
       from, to: f.email, replyTo: to,
       subject: t.subject,
       text: `${t.hello(greet)}\n\n${t.body}\n\n${t.add}\n\n${t.copy}\n${crow.map(([k, v]) => `${k}: ${v || "—"}`).join("\n")}\n\n${t.sign}`,
-      html: `<div style="font:15px/1.5 Arial,sans-serif;color:#15171C;max-width:600px">
+      html: `<div style="font:15px/1.5 Arial,sans-serif;color:#1F2B38;max-width:600px">
 <p>${esc(t.hello(greet))}</p><p>${esc(t.body)}</p><p>${esc(t.add)}</p>
 <p style="margin-top:24px">${esc(t.copy)}</p>${table(crow)}
 <p style="margin-top:24px;white-space:pre-line;color:#555">${esc(t.sign)}</p></div>`,
